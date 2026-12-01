@@ -24,7 +24,7 @@ public class Q5 {
             input = in.nextInt();
             
             if (check(m, n, input)) score++;
-        } while (input >- 0);
+        } while (input >= 0);
         
         System.out.println("Your score is: " + score);
     }

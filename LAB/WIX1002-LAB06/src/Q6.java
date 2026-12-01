@@ -11,6 +11,18 @@
  */
 
 public class Q6 {
+    // Lab task
+    static void swap() {
+        int a = 12,
+            b = 23;
+        
+        a = a ^ b;
+        b = a ^ b; 
+        a = a ^ b;
+        
+        System.out.println("a: " + a + " b: " + b);
+    }
+    
     static boolean isPrime(int n) {
         if (n<=1) return false;
         for (int i=2; i*i<=n; i++) if(n%i == 0) return false;
@@ -44,6 +56,7 @@ public class Q6 {
     }
     
     public static void main(String[] args) {
+        swap();
         System.out.println(alsoReverse(12345) + "");
         
         final int TOTAL_NUMBER = 20;
