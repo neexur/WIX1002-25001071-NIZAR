@@ -11,9 +11,9 @@
 import java.util.*;
 public class Q1 {
     public static void main(String[] args) {
-        System.out.println(maxxx(3,7,21));
-        System.out.println(isSquare(40));
-        nOfLettersAndNumber("Ayam goreng 123");
+//        System.out.println(maxxx(3,7,21));
+//        System.out.println(isSquare(40));
+//        nOfLettersAndNumber("Ayam goreng 123");
         
         // f
         int[] randomNumbers = new int[10];
@@ -21,7 +21,7 @@ public class Q1 {
         
         for(int n : randomNumbers) System.out.println(n);
         
-        areaAndCircumference(23);
+//        areaAndCircumference(23);
         questionH();
     }
     
@@ -64,7 +64,8 @@ public class Q1 {
     
     // e
     static void nOfLettersAndNumber(String str) {
-        int l = 0, d = 0;
+        int l, d;
+        l = d = 0;
         
         for (int i = 0; i < str.length(); i++) {
             if (Character.isLetter(str.charAt(i))) l++;
@@ -102,6 +103,6 @@ public class Q1 {
             if (generated[randomNumber] > 1) break;
         } while (true);
         
-        System.out.println("The number generated twice is " + randomNumber);
+        System.out.println("\nThe number generated twice is " + randomNumber);
     }
 }

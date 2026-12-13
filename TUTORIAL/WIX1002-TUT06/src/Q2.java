@@ -11,11 +11,11 @@
 import java.util.*;
 public class Q2 {
     public static void main(String[] args) {
-        sortDecreasing(new int[]{12,41,300,31});
+        sortDecreasing(new int[]{12,41,30});
     }
     
     static void sortDecreasing(int[] numbers) {
-        for(int i=0; i<numbers.length; i++) {
+        for(int i=0; i<numbers.length-1; i++) {
             for(int j=i+1; j<numbers.length; j++) {
                 if (numbers[i] < numbers[j]) {
                     int temp = numbers[i];
