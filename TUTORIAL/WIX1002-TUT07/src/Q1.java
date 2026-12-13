@@ -34,7 +34,27 @@ public class Q1 {
             
             if (n > max) max = n;
         }
-        System.out.println("Max number is " + max);
+        System.out.println("\nMax number is " + max);
          
+        // c
+        PrintWriter outt = new PrintWriter(new FileOutputStream("integer.dat"));
+        for (int i = 0; i < 10; i++) {
+            int n = r.nextInt(1001);
+            outt.println(n);
+        }
+        outt.close();
+        
+        // d
+        in = new Scanner(new File("integer.dat"));
+        int sum = 0, counter = 0;
+        
+        while (in.hasNextInt()) {
+            int n = in.nextInt();
+            sum += n;
+            counter++;
+            System.out.print(n + "\t");
+        }
+        
+        System.out.println("\nAverage number is " + (double) sum/counter);
     }
 }
