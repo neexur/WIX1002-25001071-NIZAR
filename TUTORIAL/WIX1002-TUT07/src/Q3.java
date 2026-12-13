@@ -9,37 +9,46 @@
  */
 
 import java.io.*;
+import java.util.*;
+import java.nio.charset.StandardCharsets;
 public class Q3 {
     public static void main(String[] args) throws FileNotFoundException {
-        // a
-        PrintWriter out = new PrintWriter(new FileOutputStream("d:\\data\\matrix.txt"));
+        Scanner in = new Scanner(System.in);
+        System.out.print("Write a sentence: ");
+        String sentence = in.nextLine();
         
-        // b 
-        try {
-            PrintWriter outt = new PrintWriter(new FileOutputStream("data.txt"));
-            out.close();
-        } catch (IOException e) {
-            System.out.println("Problem with file output");
-        }
-        //IOException. While PrintWriter.close() does not throw a checked IOException itself, standard Java file I/O try-catch blocks for FileOutputStream / IOException require catching IOException (which covers both FileNotFoundException and general I/O errors), OR out is declared inside the try block so it cannot be closed in a finally block if an exception occurs before out.close().
+        PrintWriter out = new PrintWriter(new FileOutputStream("data.txt"));
         
-        // c
-        try {
-            int num;
-            ObjectInputStream a = new ObjectInputStream(new FileInputStream("data.dat"));
-            num = a.readInt();
-            a.close();
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+        StringBuilder binaryResult = new StringBuilder();
+
+        for (byte b : sentence.getBytes(StandardCharsets.UTF_8)) {
+            // & 0xFF converts signed byte (-128 to 127) to unsigned (0 to 255)
+            String binary = String.format("%8s", Integer.toBinaryString(b & 0xFF))
+                                  .replace(' ', '0');
+            binaryResult.append(binary).append(" ");
         }
         
-        // d
-        try {
-            ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream("data.dat"));
-            o.writeChar('A');
-            o.close();
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+        out.println(binaryResult);
+        out.close();
+        
+        Scanner inFile = new Scanner(new File("data.txt"));
+        String binary = inFile.nextLine();
+        
+        System.out.println("\nFile content: ");
+        System.out.println(binary);
+        
+        String cleanBinary = binary.replaceAll("\\s+", "");
+
+        int byteCount = cleanBinary.length() / 8;
+        byte[] bytes = new byte[byteCount];
+
+        for (int i = 0; i < byteCount; i++) {
+            String byteChunk = cleanBinary.substring(i * 8, (i + 1) * 8);
+            bytes[i] = (byte) Integer.parseInt(byteChunk, 2);
         }
+
+        String text = new String(bytes, StandardCharsets.UTF_8);
+        System.out.println("\nThe sentence: ");
+        System.out.println(text);
     }
 }
