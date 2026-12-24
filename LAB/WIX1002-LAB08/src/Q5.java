@@ -30,11 +30,11 @@ class Game {
     
     Game() {
         this("Player " + player);
-        player++;
     }
     
     Game(String name) {
         this.name = name;
+        player++;
     }
     
     public void move() {
