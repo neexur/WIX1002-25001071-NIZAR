@@ -36,7 +36,7 @@ class PersonProfile {
 
 class Student extends PersonProfile {
     private String[] courseCode;
-    private int semester;
+    private int[] semester;
     private double[] mark;
     private String fileName;
 
@@ -79,40 +79,42 @@ class Student extends PersonProfile {
                 lineCheck.nextLine();
                 line++;
             }
-            courseCode = new String[line];
-            mark = new double[line];
+            int length = line/5;
+            courseCode = new String[length];
+            mark = new double[length];
+            semester = new int[length];
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
         
         try (Scanner in = new Scanner(new File(fileName))) {
-            int line = 1;
+            int line = 0;
+            int courseIndex = 0, markIndex = 0, semesterIndex = 0;
             while (in.hasNextLine()) {
-                int courseIndex = 0, markIndex = 0;
                 String t = in.nextLine();
-                
                 switch (line%5) {
-                    case 1:
+                    case 0:
                         courseCode[courseIndex] = t;
+                        courseIndex++;
                         break;
-                    case 4: 
-                        semester = Integer.parseInt(t);
+                    case 3: 
+                        semester[semesterIndex] = Integer.parseInt(t);
+                        semesterIndex++;
                         break;
-                    case 5:
+                    case 4:
                         mark[markIndex] = Double.parseDouble(t);
+                        markIndex++;
                         break;
                 }
-                
                 line++;
-                courseIndex++;
-                markIndex++;
             }
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
         
+        System.out.println("Sem | Course Code |  Mark  | Grade");
         for (int i = 0; i < courseCode.length; i++) {
-            System.out.printf("$s : $d", courseCode[i], mark[i]);
+            System.out.printf("%-5d  %-13s %-7.2f   %-2s%n", semester[i], courseCode[i], mark[i], getGrade(mark[i]));
         }
     }
 }
